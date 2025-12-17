@@ -1,7 +1,6 @@
 
 // Tic-Tac-Toe Game
 import java.util.*;
-
 public class TicTacToe {
 
     static String[] board;
@@ -74,7 +73,7 @@ public class TicTacToe {
     }
 
     public static void main(String[] args) {
-        Scanner in = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
         board = new String[9];
         turn = "X";
         String winner = null;
@@ -91,7 +90,7 @@ public class TicTacToe {
             int numInput;
 
             try {
-                numInput = in.nextInt();
+                numInput = sc.nextInt();
 
                 // Check range
                 if (!(numInput > 0 && numInput <= 9)) {
@@ -105,7 +104,6 @@ public class TicTacToe {
 
                     // Toggle turn
                     turn = turn.equals("X") ? "O" : "X";
-
                     printBoard();
                     winner = checkWinner();
                 } else {
@@ -114,7 +112,7 @@ public class TicTacToe {
 
             } catch (InputMismatchException e) {
                 System.out.println("Invalid input; re-enter slot number:");
-                in.nextLine(); // Consume invalid input to prevent infinite loop
+                sc.nextLine(); // Consume invalid input to prevent infinite loop
             }
         }
 
@@ -124,7 +122,5 @@ public class TicTacToe {
         } else {
             System.out.println("Congratulations! " + winner + "'s have won! Thanks for playing.");
         }
-
-        in.close();
     }
 }
